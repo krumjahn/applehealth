@@ -2877,7 +2877,7 @@ def analyze_with_grok(csv_files):
     if prompt is None:
         return
     try:
-        model_name = _prompt_model_name("grok_model", "grok-beta", "Grok (xAI)")
+        model_name = _prompt_model_name("grok_model", "grok-4.3", "Grok (xAI)")
         client = openai.OpenAI(api_key=key, base_url="https://api.x.ai/v1", timeout=60.0, max_retries=1)
 
         _status("Contacting Grok (streaming)...")
@@ -2889,7 +2889,7 @@ def analyze_with_grok(csv_files):
                     {"role": "user", "content": prompt}
                 ],
                 temperature=0.3,
-                max_tokens=2000,
+                max_tokens=8000,
                 stream=True,
             )
         print("Streaming analysis...\n")
@@ -2915,7 +2915,7 @@ def analyze_with_grok(csv_files):
                         {"role": "user", "content": prompt}
                     ],
                     temperature=0.3,
-                    max_tokens=2000,
+                    max_tokens=8000,
                 )
             text = resp.choices[0].message.content
             collected.append(text)
