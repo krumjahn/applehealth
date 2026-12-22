@@ -292,6 +292,22 @@ Ollama runs on `localhost:11434` automatically. No configuration needed.
 6. Enter the model name shown in LM Studio's server tab
 ```
 
+### Rapid-MLX (Apple Silicon)
+
+[Rapid-MLX](https://github.com/raullenchai/Rapid-MLX) is an OpenAI-compatible MLX server for Apple Silicon Macs (macOS 14+).
+
+```bash
+# 1. Install (Python 3.12+) and start the server in its own terminal
+pip install rapid-mlx
+rapid-mlx --no-telemetry serve qwen3.5-4b-4bit --port 8000
+
+# 2. In another terminal: healthai --setup
+#    Choose "Rapid-MLX — Apple Silicon (localhost:8000)"
+#    Enter the model you served, e.g. qwen3.5-4b-4bit
+```
+
+Rapid-MLX sends anonymous usage metadata by default; `--no-telemetry` turns that off for the run.
+
 ### llama.cpp
 
 For advanced users running [llama.cpp](https://github.com/ggerganov/llama.cpp) server mode:
