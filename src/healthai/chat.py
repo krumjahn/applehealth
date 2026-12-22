@@ -369,6 +369,10 @@ def chat(user_message: str) -> dict:
             extra["api_base"] = prefs.get("ollama_host", "http://localhost:11434")
         if prefs.get("openai_compat_base") and model.startswith("openai/"):
             extra["api_base"] = prefs["openai_compat_base"]
+            # Local servers (Jan, LM Studio, Rapid-MLX, llama.cpp…) need no key,
+            # but the OpenAI client refuses to send a request without one.
+            if not os.environ.get("OPENAI_API_KEY"):
+                extra["api_key"] = "local"
 
         messages = [
             {"role": "system", "content": system_prompt},

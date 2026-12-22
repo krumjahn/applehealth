@@ -38,6 +38,7 @@ _SENTINELS: list[tuple[str, str, str, bool, str | None]] = [
     ("Local Servers", "__ollama__",   "Ollama — any model (localhost:11434)",    False, None),
     ("Local Servers", "__jan__",      "Jan — local server (localhost:1337)",     False, None),
     ("Local Servers", "__lmstudio__", "LM Studio (localhost:1234)",              False, None),
+    ("Local Servers", "__rapidmlx__", "Rapid-MLX — Apple Silicon (localhost:8000)", False, None),
     ("Local Servers", "__llamacpp__", "llama.cpp server (localhost:8080)",       False, None),
     ("Local Servers", "__gpt4all__",  "GPT4All (localhost:4891)",                False, None),
     ("Local Servers", "__openai_compat__", "Custom OpenAI-compatible endpoint",  False, None),
@@ -244,7 +245,7 @@ def _pick_model_pt(current_model: str) -> tuple[str, str | None]:
 
             prefix   = "▸ " if is_selected else "  "
             free_tag = "  free" if not needs_key and model_str not in ("__ollama__", "__jan__",
-                       "__lmstudio__", "__llamacpp__", "__gpt4all__", "__openai_compat__",
+                       "__lmstudio__", "__rapidmlx__", "__llamacpp__", "__gpt4all__", "__openai_compat__",
                        "__custom__") else ""
             curr_tag = "  ← current" if is_current else ""
 
@@ -340,6 +341,7 @@ def _handle_sentinel(model_str: str, key_env: str | None) -> tuple[str, str | No
         "__ollama__":    ("http://localhost:11434", "ollama"),
         "__jan__":       ("http://localhost:1337/v1", "openai"),
         "__lmstudio__":  ("http://localhost:1234/v1", "openai"),
+        "__rapidmlx__":  ("http://localhost:8000/v1", "openai"),
         "__llamacpp__":  ("http://localhost:8080/v1", "openai"),
         "__gpt4all__":   ("http://localhost:4891/v1", "openai"),
     }
@@ -347,7 +349,7 @@ def _handle_sentinel(model_str: str, key_env: str | None) -> tuple[str, str | No
     if model_str in _LOCAL_DEFAULTS:
         default_base, prefix = _LOCAL_DEFAULTS[model_str]
         server_name = model_str.strip("_").replace("llamacpp", "llama.cpp").replace(
-            "lmstudio", "LM Studio").replace("gpt4all", "GPT4All").replace(
+            "lmstudio", "LM Studio").replace("rapidmlx", "Rapid-MLX").replace("gpt4all", "GPT4All").replace(
             "jan", "Jan").replace("ollama", "Ollama")
         try:
             base = input(f"  {_C}›{_X} {server_name} base URL [{default_base}]: ").strip() or default_base
