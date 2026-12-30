@@ -41,7 +41,7 @@ def run_setup() -> dict:
     current = prefs.get("default_model") or prefs.get("default_provider", "")
     model_str, key_env = pick_model(current_model=current)
     if not model_str:
-        model_str = "gpt-4o"
+        model_str = "gpt-6-luna"
         key_env = "OPENAI_API_KEY"
     prefs["default_model"] = model_str
     print(f"\n  {_G}✓{_X} Model set to: {model_str}")

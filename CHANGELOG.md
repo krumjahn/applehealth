@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Point default and featured Claude, OpenAI, and Grok model IDs at currently served models so `healthai` works without a manual model override.
+- Send OpenAI Chat Completions requests for GPT-5/GPT-6/o-series models with `max_completion_tokens` and without a custom `temperature`, while keeping `max_tokens` and `temperature=0.3` for custom OpenAI-compatible model names.
+
 ## v1.12.1 - 2026-11-11
 
 - Put recorded-day counts, percentages, and missing days beside every chart and monthly summary, including coverage for the prior comparison period.

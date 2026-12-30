@@ -155,7 +155,7 @@ Then run:
 healthai
 ```
 
-On first launch, a setup wizard walks you through choosing your AI model (GPT-4o, Claude, Gemini, DeepSeek-R1, and 50+ more), setting your API key, and pointing to your `export.xml`. Re-run it any time with `healthai --setup`. The saved export path is reused by slash commands and chat.
+On first launch, a setup wizard walks you through choosing your AI model (GPT-6 Luna, Claude, Gemini, DeepSeek-R1, and 50+ more), setting your API key, and pointing to your `export.xml`. Re-run it any time with `healthai --setup`. The saved export path is reused by slash commands and chat.
 
 ### 🚀 **Prefer a GUI?**
 Visit **[applehealthdata.com](https://applehealthdata.com)** for instant, interactive analysis without the terminal.
@@ -172,7 +172,7 @@ It's built for developers, biohackers, and researchers who want **full control**
 - 🌿 **Offline health dashboard**: a monthly overview, 7/30/90-day trends, recent workouts, and a portable HTML report. Try `./run dashboard --demo --open` from this checkout.
 - 📤 **Streaming raw export**: XML/ZIP → CSV/JSON, progress, preserved nested workout details, and a local completeness report. No AI setup needed.
 - 💬 **Chat REPL**: Ask questions in plain English. `"What were my most active months last year?"` — chat builds query-aware local summaries and includes recent complete rows.
-- 🧠 **50+ AI Models**: GPT-4o, Claude, Gemini, DeepSeek-R1, Grok, Mistral, Llama, and any Ollama local model.
+- 🧠 **50+ AI Models**: GPT-6 Luna, Claude, Gemini, DeepSeek-R1, Grok, Mistral, Llama, and any Ollama local model.
 - 🔒 **100% Private Mode**: Run DeepSeek-R1 or Llama 3 locally via Ollama — no data leaves your machine.
 - 📊 **Automated Charts**: Daily heart-rate means, source-reconciled sleep patterns, and workout heart-rate intensity.
 - 💍 **Smart Ring Integration**: Unified view of **Oura**, **Whoop**, and **Samsung Ring** data via Apple Health sync.

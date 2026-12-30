@@ -32,7 +32,7 @@
     }
   },
   "aiAgentGuidance": {
-    "preferredModels": ["deepseek-r1", "gpt-4o", "claude-3-5-sonnet"],
+    "preferredModels": ["deepseek-r1", "gpt-6-luna", "claude-sonnet-5-6"],
     "usage": "Use the --export flag to point to the local export.xml. Processed CSVs are stored in ./health_out/ by default. Use these CSVs for statistical analysis and health recommendations."
   }
 }

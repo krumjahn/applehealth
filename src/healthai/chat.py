@@ -24,14 +24,14 @@ ALL_DATA_FILES = [
 ]
 
 _LEGACY_PROVIDER_MAP = {
-    "openai":     "gpt-4o",
-    "claude":     "claude-sonnet-4-20250514",
+    "openai":     "gpt-6-luna",
+    "claude":     "claude-sonnet-5-6",
     "gemini":     "gemini/gemini-2.5-flash",
-    "grok":       "xai/grok-3",
-    "openrouter": "openrouter/openai/gpt-4o",
+    "grok":       "xai/grok-4.3",
+    "openrouter": "openrouter/openai/gpt-6-luna",
     "ollama":     "ollama_chat/llama3",
     "lmstudio":   "lmstudio/local",
-    "litellm":    "gpt-4o",
+    "litellm":    "gpt-6-luna",
 }
 
 
@@ -40,9 +40,9 @@ def _load_prefs() -> dict:
 
 
 def get_configured_model() -> str:
-    """Return the full litellm model string from prefs, defaulting to gpt-4o."""
+    """Return the full litellm model string from prefs, defaulting to gpt-6-luna."""
     prefs = _load_prefs()
-    model = prefs.get("default_model") or prefs.get("default_provider", "gpt-4o")
+    model = prefs.get("default_model") or prefs.get("default_provider", "gpt-6-luna")
     return _LEGACY_PROVIDER_MAP.get(model, model)
 
 

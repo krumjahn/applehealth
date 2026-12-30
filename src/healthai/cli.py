@@ -338,18 +338,18 @@ LITELLM_PROVIDERS = [
     {
         "id": "openai",
         "label": "OpenAI",
-        "default_model": "openai/gpt-4o",
+        "default_model": "openai/gpt-6-luna",
         "provider_key": "litellm_openai_model",
-        "examples": "openai/gpt-4o, openai/gpt-4o-mini",
+        "examples": "openai/gpt-6-luna, openai/gpt-5.6-terra",
         "api_key_env": "OPENAI_API_KEY",
         "api_label": "OpenAI",
     },
     {
         "id": "anthropic",
         "label": "Anthropic",
-        "default_model": "anthropic/claude-3-5-sonnet-latest",
+        "default_model": "anthropic/claude-sonnet-5-6",
         "provider_key": "litellm_anthropic_model",
-        "examples": "anthropic/claude-3-5-sonnet-latest",
+        "examples": "anthropic/claude-sonnet-5-6, anthropic/claude-opus-5-6",
         "api_key_env": "ANTHROPIC_API_KEY",
         "api_label": "Anthropic (Claude)",
     },
@@ -365,18 +365,18 @@ LITELLM_PROVIDERS = [
     {
         "id": "xai",
         "label": "xAI Grok",
-        "default_model": "xai/grok-2-latest",
+        "default_model": "xai/grok-4.3",
         "provider_key": "litellm_xai_model",
-        "examples": "xai/grok-2-latest",
+        "examples": "xai/grok-4.3, xai/grok-4-latest",
         "api_key_env": "XAI_API_KEY",
         "api_label": "xAI",
     },
     {
         "id": "openrouter",
         "label": "OpenRouter",
-        "default_model": "openrouter/openai/gpt-4o",
+        "default_model": "openrouter/openai/gpt-6-luna",
         "provider_key": "litellm_openrouter_model",
-        "examples": "openrouter/openai/gpt-4o, openrouter/anthropic/claude-3.5-sonnet",
+        "examples": "openrouter/openai/gpt-6-luna, openrouter/anthropic/claude-sonnet-5-6",
         "api_key_env": "OPENROUTER_API_KEY",
         "api_label": "OpenRouter",
     },
@@ -400,38 +400,26 @@ LITELLM_PROVIDERS = [
 ]
 
 LITELLM_MODEL_CATALOG = [
-    {"provider_id": "openai", "model": "openai/gpt-4o", "label": "GPT-4o"},
-    {"provider_id": "openai", "model": "openai/gpt-4o-mini", "label": "GPT-4o Mini"},
-    {"provider_id": "openai", "model": "openai/gpt-4.1", "label": "GPT-4.1"},
-    {"provider_id": "openai", "model": "openai/gpt-4.1-mini", "label": "GPT-4.1 Mini"},
-    {"provider_id": "openai", "model": "openai/gpt-4-turbo", "label": "GPT-4 Turbo"},
-    {"provider_id": "openai", "model": "openai/gpt-4", "label": "GPT-4"},
-    {"provider_id": "openai", "model": "openai/gpt-3.5-turbo", "label": "GPT-3.5 Turbo"},
-    {"provider_id": "openai", "model": "openai/o3", "label": "o3"},
-    {"provider_id": "openai", "model": "openai/o3-mini", "label": "o3 Mini"},
-    {"provider_id": "openai", "model": "openai/o1", "label": "o1"},
-    {"provider_id": "openai", "model": "openai/o1-mini", "label": "o1 Mini"},
+    {"provider_id": "openai", "model": "openai/gpt-6-luna", "label": "GPT-6 Luna"},
+    {"provider_id": "openai", "model": "openai/gpt-6.2-sol", "label": "GPT-6.2 Sol"},
+    {"provider_id": "openai", "model": "openai/gpt-5.6-terra", "label": "GPT-5.6 Terra"},
+    {"provider_id": "openai", "model": "openai/gpt-5.5", "label": "GPT-5.5"},
     {"provider_id": "openai", "model": "openai/gpt-5", "label": "GPT-5"},
     {"provider_id": "openai", "model": "openai/gpt-5-mini", "label": "GPT-5 Mini"},
-    {"provider_id": "anthropic", "model": "anthropic/claude-3-5-sonnet-latest", "label": "Claude 3.5 Sonnet"},
-    {"provider_id": "anthropic", "model": "anthropic/claude-3-5-haiku-latest", "label": "Claude 3.5 Haiku"},
-    {"provider_id": "anthropic", "model": "anthropic/claude-3-opus-latest", "label": "Claude 3 Opus"},
-    {"provider_id": "anthropic", "model": "anthropic/claude-3-sonnet-20240229", "label": "Claude 3 Sonnet"},
-    {"provider_id": "anthropic", "model": "anthropic/claude-3-haiku-20240307", "label": "Claude 3 Haiku"},
-    {"provider_id": "anthropic", "model": "anthropic/claude-sonnet-4-5-20250929", "label": "Claude Sonnet 4.5"},
-    {"provider_id": "anthropic", "model": "anthropic/claude-opus-4-1-20250805", "label": "Claude Opus 4.1"},
+    {"provider_id": "anthropic", "model": "anthropic/claude-sonnet-5-6", "label": "Claude Sonnet 5.6"},
+    {"provider_id": "anthropic", "model": "anthropic/claude-opus-5-6", "label": "Claude Opus 5.6"},
+    {"provider_id": "anthropic", "model": "anthropic/claude-haiku-5-5", "label": "Claude Haiku 5.5"},
     {"provider_id": "gemini", "model": "gemini/gemini-2.5-flash", "label": "Gemini 2.5 Flash"},
     {"provider_id": "gemini", "model": "gemini/gemini-2.5-pro", "label": "Gemini 2.5 Pro"},
     {"provider_id": "gemini", "model": "gemini/gemini-1.5-flash", "label": "Gemini 1.5 Flash"},
     {"provider_id": "gemini", "model": "gemini/gemini-1.5-pro", "label": "Gemini 1.5 Pro"},
     {"provider_id": "gemini", "model": "vertex_ai/gemini-1.5-pro", "label": "Vertex AI Gemini 1.5 Pro"},
     {"provider_id": "gemini", "model": "vertex_ai/gemini-1.5-flash", "label": "Vertex AI Gemini 1.5 Flash"},
-    {"provider_id": "xai", "model": "xai/grok-2-latest", "label": "Grok 2 Latest"},
-    {"provider_id": "xai", "model": "xai/grok-beta", "label": "Grok Beta"},
-    {"provider_id": "xai", "model": "xai/grok-vision-beta", "label": "Grok Vision Beta"},
-    {"provider_id": "openrouter", "model": "openrouter/openai/gpt-4o", "label": "OpenRouter GPT-4o"},
-    {"provider_id": "openrouter", "model": "openrouter/openai/gpt-4o-mini", "label": "OpenRouter GPT-4o Mini"},
-    {"provider_id": "openrouter", "model": "openrouter/anthropic/claude-3.5-sonnet", "label": "OpenRouter Claude 3.5 Sonnet"},
+    {"provider_id": "xai", "model": "xai/grok-4.3", "label": "Grok 4.3"},
+    {"provider_id": "xai", "model": "xai/grok-4-latest", "label": "Grok 4 Latest"},
+    {"provider_id": "openrouter", "model": "openrouter/openai/gpt-6-luna", "label": "OpenRouter GPT-6 Luna"},
+    {"provider_id": "openrouter", "model": "openrouter/openai/gpt-5.6-terra", "label": "OpenRouter GPT-5.6 Terra"},
+    {"provider_id": "openrouter", "model": "openrouter/anthropic/claude-sonnet-5-6", "label": "OpenRouter Claude Sonnet 5.6"},
     {"provider_id": "openrouter", "model": "openrouter/google/gemini-2.5-pro", "label": "OpenRouter Gemini 2.5 Pro"},
     {"provider_id": "openrouter", "model": "openrouter/meta-llama/llama-3.3-70b-instruct", "label": "OpenRouter Llama 3.3 70B"},
     {"provider_id": "openrouter", "model": "openrouter/deepseek/deepseek-r1", "label": "OpenRouter DeepSeek R1"},
@@ -479,7 +467,7 @@ LITELLM_MODEL_CATALOG = [
     {"provider_id": "custom", "model": "cloudflare/@cf/mistral/mistral-7b-instruct-v0.2-lora", "label": "Cloudflare Mistral 7B"},
     {"provider_id": "custom", "model": "openrouter/openai/o3-mini", "label": "OpenRouter o3-mini"},
     {"provider_id": "custom", "model": "openrouter/openai/gpt-5-mini", "label": "OpenRouter GPT-5 Mini"},
-    {"provider_id": "custom", "model": "openrouter/anthropic/claude-3-opus", "label": "OpenRouter Claude 3 Opus"},
+    {"provider_id": "custom", "model": "openrouter/anthropic/claude-opus-5-6", "label": "OpenRouter Claude Opus 5.6"},
     {"provider_id": "custom", "model": "openrouter/google/gemini-2.5-flash", "label": "OpenRouter Gemini 2.5 Flash"},
     {"provider_id": "custom", "model": "openrouter/meta-llama/llama-3.1-405b-instruct", "label": "OpenRouter Llama 3.1 405B"},
     {"provider_id": "custom", "model": "openrouter/microsoft/wizardlm-2-8x22b", "label": "OpenRouter WizardLM 2 8x22B"},
@@ -825,9 +813,10 @@ def analyze_with_litellm(csv_files):
                 {"role": "system", "content": "You are a health data analyst with strong technical skills. Provide detailed analysis with a focus on data patterns, statistical insights, and code-friendly recommendations. Use markdown formatting for technical terms."},
                 {"role": "user", "content": prompt},
             ],
-            "temperature": 0.3,
             "stream": True,
         }
+        if not _openai_requires_completion_tokens(model_name):
+            request_kwargs["temperature"] = 0.3
         if api_base:
             request_kwargs["api_base"] = api_base
 
@@ -2080,7 +2069,7 @@ def analyze_with_chatgpt(csv_files):
 
     try:
         # Send to OpenAI API with timeout and streaming
-        model_name = _prompt_model_name("openai_model", "gpt-4o", "OpenAI (ChatGPT)", "gpt-4o, gpt-4o-mini, gpt-4-turbo")
+        model_name = _prompt_model_name("openai_model", "gpt-6-luna", "OpenAI (ChatGPT)", "gpt-6-luna, gpt-5.6-terra, gpt-5.5")
         _status(f"Using OpenAI model: {model_name}")
         client = openai.OpenAI(api_key=api_key, timeout=60.0, max_retries=1)
 
@@ -2097,11 +2086,7 @@ def analyze_with_chatgpt(csv_files):
                     break
         with spinner("Contacting OpenAI"):
             stream = client.chat.completions.create(
-                model=model_name,
-                messages=messages,
-                temperature=0.3,
-                max_tokens=2000,
-                stream=True,
+                **_openai_chat_kwargs(model_name, messages, stream=True),
             )
 
         print("Streaming analysis...\n")
@@ -2123,13 +2108,13 @@ def analyze_with_chatgpt(csv_files):
             print(f"\nStreaming interrupted: {stream_err}\nFalling back to non-streaming request...")
             with spinner("Waiting for response"):
                 resp = client.chat.completions.create(
-                    model=model_name,
-                    messages=[
-                        {"role": "system", "content": "You are a health data analyst with strong technical skills."},
-                        {"role": "user", "content": prompt}
-                    ],
-                    temperature=0.3,
-                    max_tokens=2000,
+                    **_openai_chat_kwargs(
+                        model_name,
+                        [
+                            {"role": "system", "content": "You are a health data analyst with strong technical skills."},
+                            {"role": "user", "content": prompt}
+                        ],
+                    ),
                 )
             collected.append(resp.choices[0].message.content)
             print(resp.choices[0].message.content)
@@ -2734,6 +2719,41 @@ def _prompt_and_save_analysis(analysis_content: str, provider_label: str, filena
             f.write(analysis_content)
         print(f"Saved to {filepath}")
 
+
+# Newer OpenAI Chat Completions models reject max_tokens and non-default
+# temperature. Custom OpenAI-compatible names keep the legacy payload.
+_OPENAI_COMPLETION_TOKEN_PREFIXES = ("gpt-5", "gpt-6", "o1", "o3", "o4")
+
+
+def _openai_model_basename(model_name: str) -> str:
+    return (model_name or "").rsplit("/", 1)[-1].strip().lower()
+
+
+def _openai_requires_completion_tokens(model_name: str) -> bool:
+    return _openai_model_basename(model_name).startswith(_OPENAI_COMPLETION_TOKEN_PREFIXES)
+
+
+def _openai_chat_kwargs(
+    model_name: str,
+    messages: list,
+    *,
+    stream: bool = False,
+    max_output_tokens: int = 2000,
+) -> dict:
+    kwargs = {
+        "model": model_name,
+        "messages": messages,
+    }
+    if stream:
+        kwargs["stream"] = True
+    if _openai_requires_completion_tokens(model_name):
+        kwargs["max_completion_tokens"] = max_output_tokens
+    else:
+        kwargs["temperature"] = 0.3
+        kwargs["max_tokens"] = max_output_tokens
+    return kwargs
+
+
 def _prompt_model_name(provider_key: str, default_model: str, provider_label: str, examples: str = "") -> str:
     """Prompt user to optionally override the model name for a provider and remember it."""
     try:
@@ -2757,7 +2777,7 @@ def analyze_with_claude(csv_files):
     if prompt is None:
         return
     try:
-        model_name = _prompt_model_name("claude_model", "claude-3-5-sonnet-latest", "Claude", "claude-3-5-sonnet-latest, claude-3-opus-latest")
+        model_name = _prompt_model_name("claude_model", "claude-sonnet-5-6", "Claude", "claude-sonnet-5-6, claude-opus-5-6, claude-haiku-5-5")
         client = anthropic.Anthropic(api_key=key)
 
         _status("Contacting Claude (streaming)...")
@@ -2877,7 +2897,7 @@ def analyze_with_grok(csv_files):
     if prompt is None:
         return
     try:
-        model_name = _prompt_model_name("grok_model", "grok-beta", "Grok (xAI)")
+        model_name = _prompt_model_name("grok_model", "grok-4.3", "Grok (xAI)")
         client = openai.OpenAI(api_key=key, base_url="https://api.x.ai/v1", timeout=60.0, max_retries=1)
 
         _status("Contacting Grok (streaming)...")
@@ -2889,7 +2909,7 @@ def analyze_with_grok(csv_files):
                     {"role": "user", "content": prompt}
                 ],
                 temperature=0.3,
-                max_tokens=2000,
+                max_tokens=8000,
                 stream=True,
             )
         print("Streaming analysis...\n")
@@ -2915,7 +2935,7 @@ def analyze_with_grok(csv_files):
                         {"role": "user", "content": prompt}
                     ],
                     temperature=0.3,
-                    max_tokens=2000,
+                    max_tokens=8000,
                 )
             text = resp.choices[0].message.content
             collected.append(text)
