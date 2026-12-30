@@ -17,13 +17,13 @@ os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
 # ── Curated featured models (always shown first) ─────────────────────────────
 # (group, litellm_string, display_name, needs_key, key_env)
 _FEATURED: list[tuple[str, str, str, bool, str | None]] = [
-    ("★ Featured",  "gpt-5.5",                        "GPT-5.5 — latest OpenAI",            True,  "OPENAI_API_KEY"),
-    ("★ Featured",  "gpt-4.1",                        "GPT-4.1 — stable flagship",          True,  "OPENAI_API_KEY"),
-    ("★ Featured",  "o4-mini",                        "o4-mini — reasoning",                True,  "OPENAI_API_KEY"),
-    ("★ Featured",  "codex-mini-latest",               "Codex Mini — agentic coding",        True,  "OPENAI_API_KEY"),
-    ("★ Featured",  "claude-opus-4-7-20260416",       "Claude Opus 4.7 — most capable",     True,  "ANTHROPIC_API_KEY"),
-    ("★ Featured",  "claude-opus-4-6-20260205",       "Claude Opus 4.6",                    True,  "ANTHROPIC_API_KEY"),
-    ("★ Featured",  "claude-sonnet-4-5-20250929",     "Claude Sonnet 4.5 — balanced",       True,  "ANTHROPIC_API_KEY"),
+    ("★ Featured",  "gpt-6-luna",                     "GPT-6 Luna — latest OpenAI",         True,  "OPENAI_API_KEY"),
+    ("★ Featured",  "gpt-6.2-sol",                    "GPT-6.2 Sol — flagship",             True,  "OPENAI_API_KEY"),
+    ("★ Featured",  "gpt-5.6-terra",                  "GPT-5.6 Terra — reasoning",          True,  "OPENAI_API_KEY"),
+    ("★ Featured",  "gpt-5.5",                        "GPT-5.5 — stable",                   True,  "OPENAI_API_KEY"),
+    ("★ Featured",  "claude-opus-5-6",                "Claude Opus 5.6 — most capable",     True,  "ANTHROPIC_API_KEY"),
+    ("★ Featured",  "claude-sonnet-5-6",              "Claude Sonnet 5.6 — balanced",       True,  "ANTHROPIC_API_KEY"),
+    ("★ Featured",  "claude-haiku-5-5",               "Claude Haiku 5.5 — fast",            True,  "ANTHROPIC_API_KEY"),
     ("★ Featured",  "gemini/gemini-2.5-pro",          "Gemini 2.5 Pro",                     True,  "GEMINI_API_KEY"),
     ("★ Featured",  "gemini/gemini-2.5-flash-preview-04-17", "Gemini 2.5 Flash — fast",     True,  "GEMINI_API_KEY"),
     ("★ Featured",  "xai/grok-4-latest",              "Grok 4 — xAI flagship",              True,  "XAI_API_KEY"),
