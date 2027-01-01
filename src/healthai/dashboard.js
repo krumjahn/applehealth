@@ -16,7 +16,7 @@ const year = data.month_start.slice(0, 4);
 const elapsedDays = Number(data.through.slice(-2));
 const chartKeys = ['steps', 'sleep', 'resting_hr', 'hrv'];
 const descriptions = {
-  steps: 'Daily totals · overlapping sources reconciled',
+  steps: data.calculation_notes ? 'Daily totals from HealthSave' : 'Daily totals · overlapping sources reconciled',
   sleep: 'Recorded sleep · hours per day',
   resting_hr: 'Daily mean · resting measurements',
   hrv: 'Daily mean · SDNN samples',
@@ -337,8 +337,10 @@ function notes() {
     'Missing days stay missing. Averages use recorded days only; workout minutes are a total. Comparisons cover the same elapsed days in the prior month, capped at its end. Monthly summaries stay fixed when the chart range changes.',
     'Daily-metric changes are displayed only when each comparison period has at least 7 recorded days and 80% recorded-day coverage. This is a display rule, not statistical confidence or evidence of a trend. Coverage counts days with at least one usable value, not raw samples or device wear time; a recorded day may be incomplete.',
     'Workout comparisons use recorded minute totals. Days without recorded workouts do not prove missing data or rest; export completeness cannot be inferred from workout-day counts.',
-    'Steps reconcile overlapping sources in the order Health, Apple Watch, iPhone, then other sources. Heart measurements at identical intervals are reconciled; other samples contribute to daily means. Use --source to restrict sources when generating the file; saved preferences are not read.',
-    'Sleep is grouped by each record’s end date, with in-bed time excluded. Workouts use valid active duration with elapsed time as a fallback. Exact matching intervals and activity types count once. Dates use export offsets.',
+    ...(data.calculation_notes || [
+      'Steps reconcile overlapping sources in the order Health, Apple Watch, iPhone, then other sources. Heart measurements at identical intervals are reconciled; other samples contribute to daily means. Use --source to restrict sources when generating the file; saved preferences are not read.',
+      'Sleep is grouped by each record’s end date, with in-bed time excluded. Workouts use valid active duration with elapsed time as a fallback. Exact matching intervals and activity types count once. Dates use export offsets.',
+    ]),
     'HRV is mean daily SDNN, not a recovery score. Charts show observations, not diagnoses or evidence that a habit caused a change.',
   ];
   for (const text of copy) details.append(element('p', '', text));
