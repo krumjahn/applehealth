@@ -52,14 +52,14 @@ def main():
 def dashboard_main(argv):
     parser = argparse.ArgumentParser(
         prog="healthai dashboard",
-        description="Create an offline HTML dashboard from Apple Health XML/ZIP. No AI setup or uploads.",
+        description="Create an offline HTML dashboard from Apple Health XML/ZIP or HealthSave CSV. No AI setup or uploads.",
     )
-    parser.add_argument("source", nargs="?", help="export.xml, export.zip, or an export directory")
+    parser.add_argument("source", nargs="?", help="export.xml, export.zip, an export directory, or a HealthSave .csv")
     parser.add_argument("--demo", action="store_true", help="Use fictional sample data; no export or dependencies needed")
     parser.add_argument("--month", help="Report month YYYY-MM (default: latest month in the export)")
     from healthai.dashboard import TEMPLATES
     parser.add_argument("--template", choices=TEMPLATES, default="report", help="Visual layout (default: report); also switchable inside the HTML")
-    parser.add_argument("--source", action="append", default=[], dest="sources", help="Include this device/app source only; repeat for multiple sources")
+    parser.add_argument("--source", action="append", default=[], dest="sources", help="XML/ZIP only: include this device/app source (repeatable)")
     parser.add_argument("-o", "--out", default="health-dashboard.html", help="New HTML file (default: health-dashboard.html)")
     parser.add_argument("--open", action="store_true", dest="open_browser", help="Open the finished file in your browser")
     parser.add_argument("--quiet", action="store_true", help="Hide progress")

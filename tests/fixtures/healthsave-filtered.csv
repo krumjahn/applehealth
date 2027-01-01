@@ -1,0 +1,9 @@
+Date,Metric,Value,Unit,Source,Date (YYYY-MM-DD),Time (HH:MM:SS),Time Zone,Medication Name,Medication Status,Dose Quantity,Scheduled Dose Quantity,Medication Unit,Scheduled Date,Medication Concept ID
+2026-12-31T23:00:00+05:45,sleep_core,1.0,hours,"Test, ""Watch""",2026-12-31,23:00:00,UTC+05:45,,,,,,,
+2027-01-01T00:00:00+05:45,sleep_deep,6.5,hours,"Test, ""Watch""",2027-01-01,00:00:00,UTC+05:45,,,,,,,
+2027-01-01T00:00:00+05:45,resting_heart_rate,52.0,count/min,Watch,2027-01-01,00:00:00,UTC+05:45,,,,,,,
+2027-01-01T00:00:00+05:45,resting_heart_rate,55.0,count/min,Ring,2027-01-01,00:00:00,UTC+05:45,,,,,,,
+2027-01-01T06:30:00+05:45,heart_rate_variability,40.0,ms,Watch,2027-01-01,06:30:00,UTC+05:45,,,,,,,
+2027-01-01T06:30:00+05:45,heart_rate_variability,44.0,ms,Ring,2027-01-01,06:30:00,UTC+05:45,,,,,,,
+2027-01-01T12:00:00+05:45,workout_duration,30.0,min,Watch (Running),2027-01-01,12:00:00,UTC+05:45,,,,,,,
+2027-01-01T12:00:00+05:45,workout_duration,30.5,min,Training (Running),2027-01-01,12:00:00,UTC+05:45,,,,,,,

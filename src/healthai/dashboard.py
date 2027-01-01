@@ -1,7 +1,8 @@
 """Portable, offline health dashboard. AI dependencies are never imported here."""
 from __future__ import annotations
 
-from collections import Counter
+from collections import Counter, defaultdict
+import csv
 from copy import deepcopy
 from datetime import date, datetime, timedelta, timezone
 import calendar
@@ -96,17 +97,138 @@ def _payload(series, workouts, month, through, latest, sources, warnings, demo=F
     }
 
 
-def build_dashboard_data(source, month=None, sources=(), progress=None):
-    """Scan XML/ZIP, retain only supported records in a 90-day window.
+# HealthSave already reconciles overlapping devices. Only the two totals can
+# be used without inventing intervals for steps or counting sleep stages twice.
+_HEALTHSAVE = {
+    "step_count": ("steps", "count", "Total (deduplicated)"),
+    "sleep_total": ("sleep", "hours", "HealthKit (deduplicated)"),
+    "resting_heart_rate": ("resting_hr", "count/min", None),
+    "heart_rate_variability": ("hrv", "ms", None),
+    "workout_duration": ("workouts", "min", None),
+}
 
-    Canonical source reconciliation is shared with the interactive analyzer.
-    The two scans are hashed so a changed input cannot silently mix snapshots.
+
+def _healthsave_rows(path, warnings):
+    stages = sleep_total = device_steps = step_total = False
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.reader(stream, strict=True)
+        try:
+            header = next(reader, [])
+            if header[:8] != ["Date", "Metric", "Value", "Unit", "Source",
+                              "Date (YYYY-MM-DD)", "Time (HH:MM:SS)", "Time Zone"]:
+                raise ValueError("Expected a HealthSave CSV export.")
+            for row in reader:
+                if len(row) != len(header):
+                    raise ValueError(f"Wrong number of fields at CSV line {reader.line_num}.")
+                stamp, metric, raw, unit, source, day, clock, zone = row[:8]
+                if metric not in _HEALTHSAVE:
+                    if metric.startswith("sleep_"):
+                        stages = True
+                    continue
+                key, expected, total = _HEALTHSAVE[metric]
+                if total and source != total:
+                    if key == "steps":
+                        device_steps = True
+                    continue
+                if key == "steps":
+                    step_total = True
+                elif key == "sleep":
+                    sleep_total = True
+                try:
+                    dt = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+                    value = float(raw)
+                    if (unit != expected or not source or not math.isfinite(value) or value < 0
+                            or dt.year < 2 or dt.tzinfo is None or not zone.startswith("UTC")
+                            or dt.isoformat() != f"{day}T{clock}{zone[3:]}"):
+                        raise ValueError
+                    if total and stamp.endswith("Z") and clock != "00:00:00":
+                        raise ValueError
+                    # HealthSave labels each noon-to-noon night by its starting date.
+                    date_key = dt.date() + timedelta(days=1) if key == "sleep" else dt.date()
+                except (ValueError, OverflowError):
+                    raise ValueError(f"Invalid {metric} at CSV line {reader.line_num}. "
+                                     f"Use {expected} and export in Device time zone.") from None
+                yield date_key, key, dt, value, source, reader.line_num
+        except csv.Error:
+            raise ValueError(f"Malformed CSV at line {reader.line_num}.") from None
+
+    if stages and not sleep_total:
+        warnings.append("Sleep stages have no nightly totals. For sleep, export with all sources enabled in HealthSave.")
+    if device_steps and not step_total:
+        warnings.append("No daily step totals. Device counts may overlap and were skipped.")
+
+
+def _healthsave_dashboard(path, month):
+    latest = through = None
+    start = date.min
+    end = _month_end(month) if month else date.max
+    days = {}
+    warnings = []
+    for day, key, stamp, value, source, line in _healthsave_rows(path, warnings):
+        if latest is None or day > latest:
+            latest = day
+        if day > end:
+            continue
+        if through is None or day > through:
+            through = day
+            start = through - timedelta(days=89)
+            days = {d: rows for d, rows in days.items() if d >= start}
+        if day < start:
+            continue
+        activity = ""
+        if key == "workouts":
+            source, _, label = source.rpartition(" (")
+            if not source or not label.endswith(")") or len(label) < 2:
+                raise ValueError(f"Expected a workout name in parentheses at CSV line {line}.")
+            activity = label[:-1]
+        identity = (key, None if key in ("steps", "sleep") else (stamp, value), activity)
+        previous = days.setdefault(day, {}).setdefault(identity, (value, source))
+        if previous[0] != value:
+            raise ValueError(f"Conflicting {key} totals at CSV line {line}. Export a single range.")
+    if through is None and warnings:
+        raise ValueError(" ".join(warnings))
+    if through is None or (month and through < month):
+        raise ValueError("No supported HealthSave totals or readings for the selected month.")
+    series = {key: {} for key in METRICS}
+    sources = set()
+    workouts = []
+    for day, records in sorted(days.items()):
+        values = defaultdict(list)
+        for (key, _, activity), (value, source) in records.items():
+            values[key].append(value)
+            sources.add(source)
+            if key == "workouts":
+                workouts.append({"date": str(day), "activity": activity, "minutes": value})
+        for key, points in values.items():
+            amount = sum(points) if key == "workouts" else sum(points) / len(points)
+            series[key][str(day)] = round(amount, 4)
+    report = _payload(series, workouts, month or through.replace(day=1), through, latest, sources, warnings)
+    report["calculation_notes"] = [
+        "HealthSave supplies daily step totals and nightly sleep totals. Sleep appears on the day the night ends. "
+        "Keep all sources enabled for sleep. Individual device counts and sleep stages are ignored.",
+        "Resting heart rate and SDNN use daily means. Readings at the same time with different values count separately. "
+        "Workouts with the same start, type and minutes count once. A different duration or start counts again. "
+        "Dates follow the file’s time zone. Export in Device time zone to keep local dates.",
+    ]
+    return report
+
+
+def build_dashboard_data(source, month=None, sources=(), progress=None):
+    """Scan XML/ZIP or HealthSave CSV, retain only supported records in a 90-day window.
+
+    XML scans share the interactive analyzer's reconciliation and check both
+    hashes. HealthSave supplies totals and needs only one pass.
     """
+    path = Path(source).expanduser()
+    chosen_month = parse_month(month) if month else None
+    if path.suffix.lower() == ".csv" and path.is_file():
+        if sources:
+            raise ValueError("HealthSave CSV does not support --source. For sleep, export with all sources enabled.")
+        return _healthsave_dashboard(path, chosen_month)
+
     import xml.etree.ElementTree as ET
     from healthai.health_data import HealthDataSet, convert_unit, parse_apple_datetime, _source_rank
 
-    path = Path(source).expanduser()
-    chosen_month = parse_month(month) if month else None
     allowed = {s.strip().casefold() for s in sources if s.strip()}
     latest = None
     last_in_month = None

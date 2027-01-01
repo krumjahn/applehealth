@@ -228,6 +228,100 @@ class DashboardTests(unittest.TestCase):
         env = {**os.environ, "PYTHONPATH": str(Path(__file__).resolve().parents[1] / "src"), "APPLEHEALTH_PREFS": str(self.root / "must-not-exist.json")}
         return subprocess.run([sys.executable, *(["-S"] if no_site else []), "-m", "healthai", "dashboard", *args], capture_output=True, text=True, env=env)
 
+    # Synthetic records serialized by HealthSave 1.9.32's ExportEngine.csvString.
+    healthsave = Path(__file__).parent / "fixtures" / "healthsave.csv"
+
+    def test_healthsave_dashboard_without_site_packages(self):
+        out = self.root / "week.html"
+        result = self.run_cli(str(self.healthsave), "--out", str(out), no_site=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        data = json.loads(re.search(r'<script id="health-data"[^>]*>(.*?)</script>', out.read_text()).group(1))
+        self.assertEqual(data["series"], {
+            "steps": {"2026-12-31": 6400, "2027-01-01": 3600},
+            "sleep": {"2027-01-01": 7.5},
+            "resting_hr": {"2027-01-01": 58},
+            "hrv": {"2026-12-31": 40.5},
+            "workouts": {"2027-01-01": 30},
+        })
+        self.assertEqual(data["workouts"], [{"date": "2027-01-01", "activity": "Running", "minutes": 30}])
+        self.assertIn('Test, "Watch"', data["sources"])
+        self.assertNotIn("Test Phone", data["sources"])
+        self.assertFalse((self.root / "must-not-exist.json").exists())
+
+    def test_healthsave_duplicates_and_month(self):
+        path = self.root / "week.CSV"
+        content = self.healthsave.read_text()
+        path.write_text(content + content.partition("\n")[2])
+        report = build_dashboard_data(path)
+        self.assertEqual(report["series"], build_dashboard_data(self.healthsave)["series"])
+        self.assertEqual(len(report["workouts"]), 1)
+        december = build_dashboard_data(path, "2026-12")
+        self.assertEqual(december["through"], "2026-12-31")
+        self.assertEqual(december["series"]["sleep"], {})
+        self.assertEqual(december["workouts"], [])
+        with self.assertRaisesRegex(ValueError, "No supported"):
+            build_dashboard_data(path, "2026-11")
+        with self.assertRaisesRegex(ValueError, "source"):
+            build_dashboard_data(path, sources=["Test Phone"])
+
+    def test_healthsave_uses_only_exported_totals(self):
+        path = self.root / "selected.csv"
+        lines = self.healthsave.read_text().splitlines()
+        path.write_text("\n".join(line for line in lines if "(deduplicated)" not in line))
+        series = build_dashboard_data(path)["series"]
+        self.assertEqual(series["steps"], {})
+        self.assertEqual(series["sleep"], {})
+        path.write_text(self.healthsave.read_text() + lines[1].replace("6400", "6401"))
+        with self.assertRaisesRegex(ValueError, "Conflicting"):
+            build_dashboard_data(path)
+
+    def test_healthsave_missing_sleep_totals(self):
+        lines = self.healthsave.read_text().splitlines()
+        path = self.root / "filtered.csv"
+        path.write_text("\n".join(line for line in lines if ",sleep_total," not in line))
+        report = build_dashboard_data(path)
+        self.assertFalse(report["series"]["sleep"])
+        self.assertIn("all sources", " ".join(report["warnings"]))
+        self.assertFalse(build_dashboard_data(self.healthsave)["warnings"])
+        with self.assertRaisesRegex(ValueError, "all sources"):
+            build_dashboard_data(self.healthsave, sources=["Watch"])
+        path.write_text("\n".join(line for line in lines if line.startswith("Date,") or ",sleep_core," in line))
+        with self.assertRaisesRegex(ValueError, "all sources"):
+            build_dashboard_data(path)
+
+    def test_healthsave_same_second_readings(self):
+        content = self.healthsave.with_name("healthsave-filtered.csv").read_text()
+        path = self.root / "twice.csv"
+        path.write_text(content + content.partition("\n")[2])
+        report = build_dashboard_data(path)
+        self.assertEqual(report["series"]["resting_hr"], {"2027-01-01": 53.5})
+        self.assertEqual(report["series"]["hrv"], {"2027-01-01": 42})
+        self.assertEqual(report["series"]["workouts"], {"2027-01-01": 60.5})
+        self.assertEqual(len(report["workouts"]), 2)
+
+    def test_healthsave_calculation_notes(self):
+        report = build_dashboard_data(self.healthsave)
+        notes = " ".join(report.get("calculation_notes", []))
+        self.assertIn("all sources", notes)
+        self.assertIn("different values", notes)
+        self.assertNotIn("--source", notes)
+        self.assertNotIn("calculation_notes", build_dashboard_data(self.export([self.record()])))
+
+    def test_healthsave_rejects_bad_input_before_writing(self):
+        path = self.root / "bad.csv"
+        out = self.root / "bad.html"
+        content = self.healthsave.read_text()
+        for old, new in [("Metric", "Other"), ("40.5,ms", "40.5,s"), ("54.0", "nan"),
+                         ("6400.0", "-1"), ("23:15:00-08:00", "23:15:00"),
+                         ("heart_rate_variability,", ""), ('"Test, ""Watch"""', '"broken')]:
+            with self.subTest(old=old):
+                path.write_text(content.replace(old, new, 1))
+                result = self.run_cli(str(path), "--out", str(out))
+                self.assertEqual(result.returncode, 1)
+                self.assertIn("Dashboard failed:", result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+                self.assertFalse(out.exists())
+
     def test_demo_runs_without_site_packages_or_preferences(self):
         output = self.root / "demo.html"
         result = self.run_cli("--demo", "--out", str(output), no_site=True)

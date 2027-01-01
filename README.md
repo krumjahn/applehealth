@@ -60,11 +60,24 @@ healthai dashboard export.zip --source "Keith's Apple Watch" --out watch.html
 - **Portable output:** one HTML file with all data and styles embedded. Open it offline or use **Print / Save PDF** in your browser. Each run requires a new output filename.
 - **Transparent calculations:** the existing analyzer reconciles overlapping step/sleep sources. HRV is normalized to milliseconds; resting heart rate to BPM. Workouts use valid active duration, falling back to elapsed time with a warning. Exact matching workout intervals and activity types are counted once.
 
-The report is a **snapshot**, not a live sync service. Regenerate it from a newer export to refresh it. Its 90-day window ends at the last supported record in the selected month. XML/ZIP is scanned twice, retaining only supported records in that window for analysis; memory and processing time still depend on the number of retained samples. This differs from the streaming raw converter's memory characteristics below. Real-data dashboards require pandas, already a project dependency; no AI provider is invoked. Dashboard source selection is explicit via `--source` and does not read saved interactive preferences.
+The report is a **snapshot**, not a live sync service. Regenerate it from a newer export to refresh it. Its 90-day window ends at the last supported record in the selected month. XML/ZIP is scanned twice, retaining only supported records in that window for analysis; memory and processing time still depend on the number of retained samples. This differs from the streaming raw converter's memory characteristics below. XML/ZIP dashboards require pandas, already a project dependency; no AI provider is invoked. XML/ZIP source selection is explicit via `--source` and does not read saved interactive preferences.
 
 **Coverage and comparisons:** every chart shows recorded days, missing days, and coverage for its selected range. Monthly averages show the current and prior periods’ coverage alongside percentage and absolute changes. Changes for daily metrics are withheld unless both periods have at least 7 recorded days and 80% day coverage. This is a display rule, not statistical confidence: days with data can still be incomplete. Workouts show recorded event totals, since a day without a workout does not establish missing data. Observatory’s signal-map rows also show recorded and missing-day counts.
 
 **Privacy:** dashboard generation makes no network requests. The HTML contains your health summaries and source names; anyone you give it to can read those values. Only fictional data is included in the checked-in demo and screenshot. Installation may download dependencies; optional cloud AI is a separate command path.
+
+### Make an offline dashboard from selected iPhone data
+
+To transfer just a few measurements or dates, use a [HealthSave](https://apps.apple.com/app/apple-store/id6759843047?pt=127599056&ct=healthai-dashboard&mt=8) CSV. Up to seven days per file are free. HealthSave Pro covers longer ranges. You may also see an option to pay for one full export.
+
+1. On iPhone, choose **Export → Custom**. Set your dates, **CSV** and **Device time zone**. Leave **all sources** enabled for sleep. Choose any of **Steps**, **Sleep Stages**, **Resting Heart Rate**, **HRV** (SDNN) and **Workouts**.
+2. Move the CSV to your computer. From this checkout with Python 3.9 or later, run the following command with your file path. No package installation is needed.
+
+```bash
+./run dashboard ~/Downloads/healthsave.csv --out week.html --open
+```
+
+Each file makes a separate snapshot. Use a new output name each time. Steps and sleep use the exported totals only. Sleep appears on the day the night ends. Turning off even one source removes sleep totals. The dashboard ignores sleep stages and other measurements. UTC can move readings to a different day. The HTML contains summaries and source names. The offline dashboard makes no network requests. Separate AI chat features can send data to a cloud provider.
 
 ## Export your data locally
 
